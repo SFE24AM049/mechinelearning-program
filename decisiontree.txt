@@ -1,0 +1,31 @@
+import panda as panda
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+iris=load_iris()
+df=pd.datafeame(iris.data,columns=iris.feature_names)
+df['species']=iris. target
+df['species']=df['species'].replace({0:'setosa',1:'versicolor',2:'viginica'})
+print("sample data")
+print(df.head())
+x=df[iris.feature_names]
+y=df['species']
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=1)
+model=DecisionTreeClassifier(criterion='entropy',random_state=1)
+model.fit(x_train,y_train)
+y_pred=model.predict(x_test)
+acc=accuracy_score(y_test,y_pred)
+print(f"\n model accuracy:{acc*100:.2f}%")
+plt.figure(figsize=(12,8))
+plot_tree(model,filled=true,feature_names=iris.feature_names,class_names=iris.target_names)
+plt.title("Decision Tree for Iris flower classification")
+plt.show()
+print("\n------predict flower type------")
+sepal_length=float(input("enter sepal length(cm)"))
+sepal_width=float(input("enter sepal width(cm)"))
+petal_length=float(input("enter petal length(cm)"))
+petal_width=float(input("enter petal width(cm)"))
+input_data=[[sepal_length,sepal_width,petal_length,petal_width]]
+prediction=model.predict(input_data)[0]
+print(f"\n the predicted flower type is:{prediction.capitalize()}")
